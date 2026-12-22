@@ -1,0 +1,46 @@
+name: my_transport_sl
+description: Long distance bus timetable for Teldeniya and Digana, Sri Lanka.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_svg: ^2.0.10
+  shared_preferences: ^2.2.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/timetable.json
+    - assets/transit_lines.svg
+    - assets/icons/
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-500.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-600.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-700.ttf
+          weight: 700
+    - family: Yaldevi
+      fonts:
+        - asset: assets/fonts/Yaldevi-500.ttf
+          weight: 500
+        - asset: assets/fonts/Yaldevi-700.ttf
+          weight: 700
+    - family: NotoSansTamil
+      fonts:
+        - asset: assets/fonts/NotoSansTamil-500.ttf
+          weight: 500
+        - asset: assets/fonts/NotoSansTamil-700.ttf
+          weight: 700
