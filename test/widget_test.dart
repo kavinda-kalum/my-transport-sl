@@ -29,4 +29,20 @@ void main() {
     expect(find.byType(HomeScreen), findsOneWidget);
     expect(find.text('Teldeniya Bus Stop'), findsOneWidget);
   });
+
+  testWidgets('shows bus names on Home and in the details', (tester) async {
+    final state = AppState(
+      services:
+          parseTimetable(File('assets/timetable.json').readAsStringSync()),
+      now: 21 * 60,
+    );
+    await tester.pumpWidget(MyTransportApp(state: state));
+    await tester.pump();
+    expect(find.text('Shanumi Super Line'), findsOneWidget);
+
+    await tester.tap(find.text('Shanumi Super Line'));
+    await tester.pumpAndSettle();
+    expect(find.text('Service details'), findsOneWidget);
+    expect(find.text('Shanumi Super Line'), findsOneWidget);
+  });
 }

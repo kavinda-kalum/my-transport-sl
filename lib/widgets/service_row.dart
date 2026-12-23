@@ -37,10 +37,9 @@ class CountdownChip extends StatelessWidget {
       );
 }
 
-/// "Mahiyangana · CTB". Uses the operator's name when the origin is unknown.
+/// "Mahiyangana · CTB". Leaves out the origin when it is unknown.
 String serviceSubtitle(StopCall call, Strings s) => [
-      call.service.origin?.of(s.lang) ??
-          call.service.operatorName?.of(s.lang),
+      call.service.origin?.of(s.lang),
       s.busClass(call.service.busClass),
     ].whereType<String>().join(' · ');
 
@@ -81,6 +80,10 @@ class ServiceRow extends StatelessWidget {
                   children: [
                     Text(call.service.destination.of(strings.lang),
                         style: textStyle(14, 18, bold)),
+                    if (call.service.operatorName case final name?)
+                      Text(name.of(strings.lang),
+                          style:
+                              textStyle(12, 16, semiBold, AppColors.notice)),
                     const SizedBox(height: 3),
                     Text(serviceSubtitle(call, strings),
                         style: textStyle(11, 14, medium, AppColors.muted)),

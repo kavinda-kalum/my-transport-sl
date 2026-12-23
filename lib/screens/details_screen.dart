@@ -32,9 +32,8 @@ class DetailsScreen extends StatelessWidget {
     final origin = service.origin;
     final startsHere =
         origin != null && origin.en == s.stopNameEn(call.stop);
-    final subtitle = origin != null
-        ? s.from(origin.of(s.lang))
-        : service.operatorName?.of(s.lang);
+    final subtitle = origin == null ? null : s.from(origin.of(s.lang));
+    final busName = service.operatorName?.of(s.lang);
 
     return Scaffold(
       bottomNavigationBar: AppNavBar(
@@ -82,6 +81,12 @@ class DetailsScreen extends StatelessWidget {
                             ? textStyle(35, 40, bold)
                             : textStyle(29, 42, bold),
                       ),
+                      if (busName != null) ...[
+                        const SizedBox(height: 6),
+                        Text(busName,
+                            style: textStyle(
+                                18, 24, bold, AppColors.heroTitle)),
+                      ],
                       if (subtitle != null) ...[
                         const SizedBox(height: 8),
                         Text(subtitle,

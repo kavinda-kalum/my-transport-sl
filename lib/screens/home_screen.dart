@@ -368,7 +368,7 @@ const _classColors = {
   'ctb': Color(0xFFD13F3F),
 };
 
-/// The wait, the time and the bus type. Tapping it opens that bus.
+/// The wait, time, bus type and bus name. Tapping it opens that bus.
 class _Arrival extends StatelessWidget {
   const _Arrival({
     required this.call,
@@ -448,6 +448,17 @@ class _Arrival extends StatelessWidget {
                 ),
               ),
             ),
+            if (call.service.operatorName case final name?)
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Text(
+                  name.of(strings.lang),
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: textStyle(11, 14, semiBold, AppColors.notice),
+                ),
+              ),
           ],
         ),
       );
