@@ -2,6 +2,8 @@
 
 A Flutter bus timetable for **Teldeniya** and **Digana**, towards Kandy and Mahiyangana. It works offline, in English, Sinhala and Tamil.
 
+**Open the app in your browser:** https://kavinda-kalum.github.io/my-transport-sl/
+
 ## Run it
 
 Needs Flutter 3.24 or newer (`flutter --version`). In this folder:
