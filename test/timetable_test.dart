@@ -12,17 +12,17 @@ void main() {
   StopCall call(BusStop stop, Direction direction, String id) =>
       callsAt(services, stop, direction).firstWhere((c) => c.service.id == id);
 
-  test('loads all 56 services', () {
-    expect(services, hasLength(56));
+  test('loads all 130 services', () {
+    expect(services, hasLength(130));
     expect(callsAt(services, BusStop.teldeniya, Direction.kandy),
-        hasLength(22));
+        hasLength(34));
     expect(
-        callsAt(services, BusStop.teldeniya, Direction.mahi), hasLength(34));
+        callsAt(services, BusStop.teldeniya, Direction.mahi), hasLength(96));
   });
 
-  test('matches the Figma screen: 14 buses to Kandy from 08:00', () {
+  test('lists 24 buses to Kandy from 08:00', () {
     final calls = callsAt(services, BusStop.teldeniya, Direction.kandy);
-    expect(callsFrom(calls, 8 * 60), hasLength(14));
+    expect(callsFrom(calls, 8 * 60), hasLength(24));
     expect(busesByTown(calls, 8 * 60).first.next.map((c) => c.time),
         ['08:10', '09:25', '09:50']);
   });
@@ -37,7 +37,7 @@ void main() {
 
     final toMahi = busesByTown(
         callsAt(services, BusStop.teldeniya, Direction.mahi), 8 * 60);
-    expect(toMahi, hasLength(9));
+    expect(toMahi, hasLength(14));
     // The Ampara / Kalmunai bus counts for both towns.
     final kalmunai = toMahi.firstWhere((t) => t.town.en == 'Kalmunai');
     expect(kalmunai.perDay, 2);

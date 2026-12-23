@@ -21,7 +21,7 @@ Build the APK with `flutter build apk --release`. It is saved in `build/app/outp
 
 ## Change the timetable
 
-All 56 buses are in `assets/timetable.json`. Times are the times at **Teldeniya**.
+All 130 buses are in `assets/timetable.json`. Times are the times at **Teldeniya**.
 
 | Key | Meaning |
 |---|---|
