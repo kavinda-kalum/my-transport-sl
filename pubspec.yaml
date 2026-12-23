@@ -21,7 +21,6 @@ flutter:
   uses-material-design: true
   assets:
     - assets/timetable.json
-    - assets/transit_lines.svg
     - assets/icons/
   fonts:
     - family: Inter

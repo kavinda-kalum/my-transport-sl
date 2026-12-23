@@ -46,7 +46,7 @@ lib/
   strings.dart         all text in three languages
   theme.dart           colours, gradients and text styles from Figma
   data/                timetable model and time logic
-  screens/             welcome, home, timetable, details
+  screens/             home, timetable, details
   widgets/             shared parts
 test/                  tests for the time logic
 ```

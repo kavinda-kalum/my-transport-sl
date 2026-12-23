@@ -34,25 +34,6 @@ class AppGradients {
     stops: [0.475, 0.626, 0.734, 0.906],
   );
 
-  static const welcome = LinearGradient(
-    begin: Alignment(-1.24, -0.647),
-    end: Alignment(1.24, 0.647),
-    colors: [
-      Color(0xFFD9F8FB),
-      Color(0xFF91DCE9),
-      Color(0xFF149CC2),
-      Color(0xFF0D6B89),
-    ],
-    stops: [0.156, 0.352, 0.641, 0.938],
-  );
-
-  static const welcomeSheen = LinearGradient(
-    begin: Alignment(-1.05, 0.96),
-    end: Alignment(1.05, -0.96),
-    colors: [Color(0x00E7FFFF), Color(0x75E7FFFF), Color(0x00E7FFFF)],
-    stops: [0.475, 0.631, 0.801],
-  );
-
   static const bar = LinearGradient(
     colors: [Color(0xFF91DDEA), Color(0xFF5BBED5), Color(0xFF149CC2)],
     stops: [0, 0.55, 1],
@@ -84,13 +65,6 @@ class AppGradients {
 
   static const notice =
       LinearGradient(colors: [Color(0xFFDDF2F6), Color(0xFFEBF8FA)]);
-
-  static const button = LinearGradient(
-    begin: Alignment(-0.06, -1.5),
-    end: Alignment(0.06, 1.5),
-    colors: [Color(0xFF86DAEA), Color(0xFF59C4D9), Color(0xFF2AABC9)],
-    stops: [0.08, 0.43, 0.87],
-  );
 }
 
 /// Short way to write a text style. [height] is the line height in pixels.

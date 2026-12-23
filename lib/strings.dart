@@ -67,13 +67,6 @@ class Strings {
   static const _all = <AppLang, Map<String, String>>{
     AppLang.en: {
       'appName': 'My Transport.SL',
-      'country': 'SRI LANKA',
-      'welcomeLabel': 'LONG DISTANCE TIMETABLE',
-      'welcomeTitle': 'Your next bus,\nat a glance.',
-      'welcomeBody':
-          'See upcoming arrivals and browse the full timetable in either direction.',
-      'openTimetable': 'Open timetable',
-      'disclaimer': 'Timetable estimates, not live tracking.',
       'stopTitle': '{s} Bus Stop',
       'slTime': 'Sri Lanka time',
       'services': '{n} services',
@@ -125,12 +118,6 @@ class Strings {
       'back': 'Back',
     },
     AppLang.si: {
-      'country': 'ශ්‍රී ලංකා',
-      'welcomeLabel': 'දුර ගමන් බස් කාලසටහන',
-      'welcomeTitle': 'ඔබේ ඊළඟ බස් එක\nඑක බැල්මකින්.',
-      'welcomeBody': 'ඉදිරියට එන බස් සහ දෙපැත්තේම සම්පූර්ණ කාලසටහන බලන්න.',
-      'openTimetable': 'කාලසටහන බලන්න',
-      'disclaimer': 'කාලසටහන් ඇස්තමේන්තු පමණි. සජීවී තොරතුරු නොවේ.',
       'stopTitle': '{s} බස් නැවතුම',
       'slTime': 'ශ්‍රී ලංකා වේලාව',
       'services': 'බස් වාර {n}',
@@ -182,13 +169,6 @@ class Strings {
       'back': 'ආපසු',
     },
     AppLang.ta: {
-      'country': 'இலங்கை',
-      'welcomeLabel': 'தூர சேவை நேர அட்டவணை',
-      'welcomeTitle': 'உங்கள் அடுத்த பேருந்து\nஒரே பார்வையில்.',
-      'welcomeBody':
-          'வரவிருக்கும் பேருந்துகளையும் இரு திசைகளின் முழு நேர அட்டவணையையும் பாருங்கள்.',
-      'openTimetable': 'நேர அட்டவணை',
-      'disclaimer': 'அட்டவணை மதிப்பீடுகள் மட்டுமே. நேரலை அல்ல.',
       'stopTitle': '{s} பேருந்து நிறுத்தம்',
       'slTime': 'இலங்கை நேரம்',
       'services': '{n} சேவைகள்',

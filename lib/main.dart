@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 import 'app_state.dart';
 import 'data/timetable.dart';
-import 'screens/welcome_screen.dart';
+import 'screens/main_shell.dart';
 import 'theme.dart';
 
 Future<void> main() async {
@@ -37,7 +37,7 @@ class MyTransportApp extends StatelessWidget {
             child: child!,
           ),
         ),
-        home: const WelcomeScreen(),
+        home: const MainShell(),
       ),
     );
   }
