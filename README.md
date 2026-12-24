@@ -23,7 +23,7 @@ Build the APK with `flutter build apk --release`. It is saved in `build/app/outp
 
 ## Change the timetable
 
-All 134 buses are in `assets/timetable.json`. Times are the times at **Teldeniya**.
+All 140 buses are in `assets/timetable.json`. Times are the times at **Teldeniya**.
 
 | Key | Meaning |
 |---|---|
@@ -35,7 +35,7 @@ All 134 buses are in `assets/timetable.json`. Times are the times at **Teldeniya
 
 ## Digana times
 
-The app works these out from the Teldeniya times. Towards Kandy they are 15 minutes later, and towards Mahiyangana 15 minutes earlier. The 15 minutes is an estimate. To correct it, change `teldeniyaToDiganaMinutes` in `lib/data/timetable.dart`.
+The app works these out from the Teldeniya times. Towards Kandy they are 10 minutes later, and towards Mahiyangana 10 minutes earlier. The 10 minutes is an estimate. To correct it, change `teldeniyaToDiganaMinutes` in `lib/data/timetable.dart`.
 
 ## Where things are
 

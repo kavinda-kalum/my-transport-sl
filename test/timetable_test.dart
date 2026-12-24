@@ -12,17 +12,17 @@ void main() {
   StopCall call(BusStop stop, Direction direction, String id) =>
       callsAt(services, stop, direction).firstWhere((c) => c.service.id == id);
 
-  test('loads all 134 services', () {
-    expect(services, hasLength(134));
+  test('loads all 140 services', () {
+    expect(services, hasLength(140));
     expect(callsAt(services, BusStop.teldeniya, Direction.kandy),
-        hasLength(37));
+        hasLength(43));
     expect(
         callsAt(services, BusStop.teldeniya, Direction.mahi), hasLength(97));
   });
 
-  test('lists 26 buses to Kandy from 08:00', () {
+  test('lists 32 buses to Kandy from 08:00', () {
     final calls = callsAt(services, BusStop.teldeniya, Direction.kandy);
-    expect(callsFrom(calls, 8 * 60), hasLength(26));
+    expect(callsFrom(calls, 8 * 60), hasLength(32));
     expect(busesByTown(calls, 8 * 60).first.next.map((c) => c.time),
         ['08:05', '08:30', '08:45']);
   });
@@ -47,7 +47,7 @@ void main() {
     final toKandy = call(BusStop.digana, Direction.kandy, 'kandy-09');
     final toMahi = call(BusStop.digana, Direction.mahi, 'mahi-31');
     expect(toKandy.minutes, 8 * 60 + 10 + teldeniyaToDiganaMinutes);
-    expect(toMahi.minutes, 8 * 60 + 45 - teldeniyaToDiganaMinutes);
+    expect(toMahi.minutes, 8 * 60 + 30 - teldeniyaToDiganaMinutes);
     expect(toKandy.published, isFalse);
   });
 

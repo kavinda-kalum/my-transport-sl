@@ -23,7 +23,7 @@ void main() {
     state.setSearch(FilterField.origin, 'Kandy');
     expect(state.direction, Direction.mahi);
     state.setSearch(FilterField.destination, 'Siripura');
-    expect(times(), ['10:55', '11:30', '16:25']);
+    expect(times(), ['11:10', '11:30', '16:25']);
   });
 
   test('every choice offered finds a bus', () {
@@ -43,14 +43,14 @@ void main() {
     state.setSearch(FilterField.destination, 'Kandy');
     expect(times(), ['07:30']);
     state.setDirection(Direction.mahi);
-    expect(times(), ['10:55']);
+    expect(times(), ['11:10']);
   });
 
   test('clear shows every bus from now', () {
     state.setSearch(FilterField.busClass, 'lux');
     state.setFilter(TimeFilter.custom, from: 600);
     state.clearSearch();
-    expect(state.matches, hasLength(37));
+    expect(state.matches, hasLength(43));
     expect(state.from, state.now);
   });
 

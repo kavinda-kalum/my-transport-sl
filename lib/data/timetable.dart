@@ -4,7 +4,7 @@ import 'bus_service.dart';
 
 /// Estimated bus travel time between Teldeniya and Digana.
 /// Change this one number to correct every Digana time.
-const int teldeniyaToDiganaMinutes = 15;
+const int teldeniyaToDiganaMinutes = 10;
 
 const int _day = 24 * 60;
 
@@ -35,7 +35,7 @@ List<BusService> parseTimetable(String json) => (jsonDecode(json) as List)
 ///
 /// A bus to Kandy passes Teldeniya first, so Digana is later. A bus to
 /// Mahiyangana passes Digana first, so Digana is earlier. The result wraps
-/// round midnight: 00:04 at Teldeniya is 23:49 at Digana.
+/// round midnight: 00:04 at Teldeniya is 23:54 at Digana.
 int minutesAt(BusService service, BusStop stop) {
   if (stop == BusStop.teldeniya) return service.minutes;
   final offset = service.direction == Direction.kandy

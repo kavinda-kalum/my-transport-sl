@@ -26425,7 +26425,7 @@ s=A.Y(s,s.$ti.h("aA.E"))
 return s},
 aYG(a,b){var s
 if(b===B.eK)return a.c
-s=a.b===B.ck?15:-15
+s=a.b===B.ck?10:-10
 return B.e.aN(a.c+s,1440)},
 a15(a,b,c){var s,r,q,p,o,n,m=A.b([],t.IL)
 for(s=a.length,r=b===B.eK,q=!r,p=0;p<a.length;a.length===s||(0,A.n)(a),++p){o=a[p]
@@ -89588,7 +89588,7 @@ f=A.cg(f,B.D,B.n,B.x,0,B.G)
 a=s.$1("notTracking")
 o=A.b([s.$1(a0.d?"publishedBody":"estimateBody")],t.s)
 if(e===B.eL){h=s.$1("diganaNote")
-o.push(A.ds(h,"{m}","15"))}return A.aFQ(A.cg(A.b([new A.wv(p,new A.tI(new A.a4d(a1),l,d),d,d,d),A.cr(A.a9x(A.b([new A.AE(i,d),new A.bw(B.Lc,A.cg(A.b([new A.ZN(a0,b,this.d,d),B.mC,new A.vN(g,d,d),B.mC,new A.wK(f,B.L0,d),B.mC,new A.v9(a,o,d)],j),B.br,B.n,B.x,0,B.G),d)],j),d,B.aH,d,!1),1)],j),B.D,B.n,B.x,0,B.G),new A.yG(1,new A.a4e(b,a1),d))},
+o.push(A.ds(h,"{m}","10"))}return A.aFQ(A.cg(A.b([new A.wv(p,new A.tI(new A.a4d(a1),l,d),d,d,d),A.cr(A.a9x(A.b([new A.AE(i,d),new A.bw(B.Lc,A.cg(A.b([new A.ZN(a0,b,this.d,d),B.mC,new A.vN(g,d,d),B.mC,new A.wK(f,B.L0,d),B.mC,new A.v9(a,o,d)],j),B.br,B.n,B.x,0,B.G),d)],j),d,B.aH,d,!1),1)],j),B.D,B.n,B.x,0,B.G),new A.yG(1,new A.a4e(b,a1),d))},
 $0(){return this.c.$0()},
 $1(a){return this.c.$1(a)},
 $2(a,b){return this.c.$2(a,b)},
@@ -90131,7 +90131,7 @@ for(p=t.hD,o=0;o<2;++o){n=B.fh[o]
 q.push(new A.FY(n,new A.dT(n,p)))}p=s.$1("timetableOnly")
 m=A.b([s.$1("timetableOnlyBody")],t.s)
 if(j.c===B.eL){l=s.$1("diganaNote")
-m.push(A.ds(l,"{m}","15"))}q.push(new A.bw(B.Lb,new A.v9(p,m,k),k))
+m.push(A.ds(l,"{m}","10"))}q.push(new A.bw(B.Lb,new A.v9(p,m,k),k))
 return A.cg(A.b([new A.wv(h,B.T4,B.a49,k,k),i,A.cr(A.a9x(q,k,B.aH,!1,!1),1)],r),B.D,B.n,B.x,0,B.G)}}
 A.Te.prototype={
 J(a){var s=null
@@ -90493,7 +90493,7 @@ e.push(A.cl(A.b([new A.fD(!0,new A.wr(a3,"",a4),a4),B.dy,A.b3(c,a4,a4,a4,new A.o
 e=s.$1("notLive")
 d=A.b([s.$1("notLiveBody")],t.s)
 if(a5.c===B.eL){c=s.$1("diganaNote")
-d.push(A.ds(c,"{m}","15"))}return A.cg(A.b([new A.wv(a6,new A.tI(new A.akm(a5),o,a4),a4,B.MN,a4),new A.UU(a5,a4),A.cr(A.a9x(A.b([new A.vN(i,h,a4),B.mB,new A.wK(g,B.aH,a4),B.mB,a7,B.mB,new A.v9(e,d,a4)],f),new A.dT(n+m+l+A.k(k)+j,t.kK),B.La,!1,!1),1)],f),B.D,B.n,B.x,0,B.G)}}
+d.push(A.ds(c,"{m}","10"))}return A.cg(A.b([new A.wv(a6,new A.tI(new A.akm(a5),o,a4),a4,B.MN,a4),new A.UU(a5,a4),A.cr(A.a9x(A.b([new A.vN(i,h,a4),B.mB,new A.wK(g,B.aH,a4),B.mB,a7,B.mB,new A.v9(e,d,a4)],f),new A.dT(n+m+l+A.k(k)+j,t.kK),B.La,!1,!1),1)],f),B.D,B.n,B.x,0,B.G)}}
 A.akk.prototype={
 $1(a){return a.c>=this.a.b},
 $S:87}
