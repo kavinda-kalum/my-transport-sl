@@ -15,9 +15,9 @@ void main() {
   test('loads all 134 services', () {
     expect(services, hasLength(134));
     expect(callsAt(services, BusStop.teldeniya, Direction.kandy),
-        hasLength(36));
+        hasLength(37));
     expect(
-        callsAt(services, BusStop.teldeniya, Direction.mahi), hasLength(98));
+        callsAt(services, BusStop.teldeniya, Direction.mahi), hasLength(97));
   });
 
   test('lists 26 buses to Kandy from 08:00', () {

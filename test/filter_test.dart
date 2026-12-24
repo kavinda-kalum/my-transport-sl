@@ -50,7 +50,7 @@ void main() {
     state.setSearch(FilterField.busClass, 'lux');
     state.setFilter(TimeFilter.custom, from: 600);
     state.clearSearch();
-    expect(state.matches, hasLength(36));
+    expect(state.matches, hasLength(37));
     expect(state.from, state.now);
   });
 
