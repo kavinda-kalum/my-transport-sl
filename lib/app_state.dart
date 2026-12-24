@@ -22,8 +22,8 @@ class AppState extends ChangeNotifier {
   TimeFilter filter = TimeFilter.now;
   int? customFrom;
 
-  /// The town chosen on the home page, or null to list every town.
-  LocalText? town;
+  /// What the timetable is filtered by. Empty lists every bus.
+  BusFilter search = const BusFilter();
   AppLang lang = AppLang.en;
   int tab = 0;
 
@@ -39,6 +39,34 @@ class AppState extends ChangeNotifier {
       };
 
   List<StopCall> calls(Direction d) => callsAt(services, stop, d);
+
+  /// The buses in the current direction that match [search].
+  List<StopCall> get matches => [
+        for (final c in calls(direction))
+          if (search.matches(c.service)) c,
+      ];
+
+  /// The choices for [field] that still find a bus with the other filters on.
+  /// Both directions count, because a place can be in either one.
+  Set<String> choices(FilterField field) {
+    final others = search.copyWith(field, null);
+    return {
+      for (final d in Direction.values)
+        for (final c in calls(d))
+          if (others.matches(c.service)) ...filterKeys(c.service, field),
+    };
+  }
+
+  /// A filter value in the current language.
+  String filterLabel(FilterField field, String key) {
+    if (field == FilterField.busClass) return strings.busClass(key);
+    for (final service in services) {
+      for (final text in filterTexts(service, field)) {
+        if (text.en == key) return text.of(lang);
+      }
+    }
+    return key;
+  }
 
   /// Keeps the clock and countdowns up to date.
   void startClock() {
@@ -87,8 +115,13 @@ class AppState extends ChangeNotifier {
   }
 
   void setDirection(Direction value) {
+    if (value == direction) return;
     direction = value;
-    town = null;
+    // Places belong to one direction. The bus name and type can stay.
+    search = search
+        .copyWith(FilterField.origin, null)
+        .copyWith(FilterField.destination, null);
+    if (matches.isEmpty) search = const BusFilter();
     notifyListeners();
   }
 
@@ -98,21 +131,40 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  void clearTown() {
-    town = null;
+  /// Changes one filter. Turns to the other direction when only that one has
+  /// matching buses, such as for a bus from Kandy.
+  void setSearch(FilterField field, String? value) {
+    search = search.copyWith(field, value);
+    if (matches.isEmpty) {
+      final other = direction == Direction.kandy
+          ? Direction.mahi
+          : Direction.kandy;
+      if (calls(other).any((c) => search.matches(c.service))) {
+        direction = other;
+      }
+    }
+    notifyListeners();
+  }
+
+  void clearSearch() {
+    search = const BusFilter();
+    filter = TimeFilter.now;
+    customFrom = null;
     notifyListeners();
   }
 
   void setTab(int value) {
     tab = value;
-    town = null;
+    search = const BusFilter();
     notifyListeners();
   }
 
   /// Opens the timetable. With a [town], shows its buses for the whole day.
   void openTimetable({Direction? towards, LocalText? town}) {
     if (towards != null) direction = towards;
-    this.town = town;
+    search = town == null
+        ? const BusFilter()
+        : BusFilter({FilterField.destination: town.en});
     if (town != null) filter = TimeFilter.allDay;
     tab = 1;
     notifyListeners();

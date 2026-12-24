@@ -68,6 +68,49 @@ List<StopCall> callsAt(
 List<StopCall> callsFrom(List<StopCall> calls, int from) =>
     calls.where((c) => c.minutes >= from).toList();
 
+/// The parts of a bus that passengers can filter by.
+enum FilterField { origin, destination, operatorName, busClass }
+
+/// The filters chosen on the timetable screen. Places and bus names are kept
+/// by their English text, so they stay chosen when the language changes.
+class BusFilter {
+  const BusFilter([this.values = const {}]);
+
+  final Map<FilterField, String> values;
+
+  bool get isEmpty => values.isEmpty;
+
+  String? operator [](FilterField field) => values[field];
+
+  /// A copy with [field] changed, or removed when [value] is null.
+  BusFilter copyWith(FilterField field, String? value) => BusFilter({
+        for (final e in values.entries)
+          if (e.key != field) e.key: e.value,
+        if (value != null) field: value,
+      });
+
+  bool matches(BusService service) => values.entries
+      .every((e) => filterKeys(service, e.key).contains(e.value));
+}
+
+/// What [service] can be found under in [field]. A bus to "Ampara / Kalmunai"
+/// has two destinations, and a bus with no known name has none.
+List<String> filterKeys(BusService service, FilterField field) =>
+    switch (field) {
+      FilterField.busClass => [service.busClass],
+      _ => [for (final t in filterTexts(service, field)) t.en],
+    };
+
+List<LocalText> filterTexts(BusService service, FilterField field) =>
+    switch (field) {
+      FilterField.origin => service.origin?.towns ?? const [],
+      FilterField.destination => service.destination.towns,
+      FilterField.operatorName => [
+          if (service.operatorName case final name?) name,
+        ],
+      FilterField.busClass => const [],
+    };
+
 /// The buses that end at one town.
 class TownBuses {
   const TownBuses({

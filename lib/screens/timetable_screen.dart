@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import '../app_state.dart';
 import '../data/bus_service.dart';
 import '../data/timetable.dart';
+import '../strings.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/service_row.dart';
 import 'details_screen.dart';
+import 'filter_sheet.dart';
 
 class TimetableScreen extends StatelessWidget {
   const TimetableScreen({super.key});
@@ -15,13 +17,7 @@ class TimetableScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
     final s = state.strings;
-    final town = state.town;
-    final all = [
-      for (final c in state.calls(state.direction))
-        if (town == null ||
-            c.service.destination.towns.any((t) => t.en == town.en))
-          c,
-    ];
+    final all = state.matches;
     final shown = callsFrom(all, state.from);
     final nextIndex = shown.indexWhere((c) => c.minutes >= state.now);
 
@@ -41,7 +37,7 @@ class TimetableScreen extends StatelessWidget {
             primary: false,
             // Starts again at the top when the list changes.
             key: ValueKey(
-                '${state.stop}${state.direction}${state.filter}${state.customFrom}${town?.en}'),
+                '${state.stop}${state.direction}${state.filter}${state.customFrom}${state.search.values}'),
             padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
             children: [
               SectionTitle(
@@ -113,21 +109,12 @@ class _Filters extends StatelessWidget {
 
   final AppState state;
 
-  Future<void> _pickTime(BuildContext context) async {
-    final start = state.customFrom ?? state.now;
-    final picked = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay(hour: start ~/ 60, minute: start % 60),
-      builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
-        child: child!,
-      ),
-    );
-    if (picked != null) {
-      state.setFilter(TimeFilter.custom,
-          from: picked.hour * 60 + picked.minute);
-    }
-  }
+  /// Tells "From: Kandy" and "To: Kandy" apart.
+  String _prefix(Strings s, FilterField field) => switch (field) {
+        FilterField.origin => '${s('filterFrom')}: ',
+        FilterField.destination => '${s('filterTo')}: ',
+        _ => '',
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -177,12 +164,12 @@ class _Filters extends StatelessWidget {
             spacing: 7,
             runSpacing: 7,
             children: [
-              if (state.town != null)
-                _FilterChip(
-                  label: '${state.town!.of(s.lang)}  ✕',
-                  on: true,
-                  onTap: state.clearTown,
-                ),
+              _FilterChip(
+                label: s('filter'),
+                icon: 'filter',
+                on: !state.search.isEmpty,
+                onTap: () => showFilterSheet(context),
+              ),
               _FilterChip(
                 label: s('now'),
                 on: state.filter == TimeFilter.now,
@@ -199,8 +186,15 @@ class _Filters extends StatelessWidget {
                     : s('pickTime'),
                 icon: 'clock',
                 on: state.filter == TimeFilter.custom,
-                onTap: () => _pickTime(context),
+                onTap: () => pickTime(context, state),
               ),
+              for (final e in state.search.values.entries)
+                _FilterChip(
+                  label: '${_prefix(s, e.key)}'
+                      '${state.filterLabel(e.key, e.value)}  ✕',
+                  on: true,
+                  onTap: () => state.setSearch(e.key, null),
+                ),
             ],
           ),
         ],

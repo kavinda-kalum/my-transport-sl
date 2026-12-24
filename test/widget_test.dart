@@ -45,4 +45,29 @@ void main() {
     expect(find.text('Service details'), findsOneWidget);
     expect(find.text('Shanumi Super Line'), findsOneWidget);
   });
+
+  testWidgets('filters the timetable from the sheet', (tester) async {
+    final state = AppState(
+      services:
+          parseTimetable(File('assets/timetable.json').readAsStringSync()),
+      now: 8 * 60,
+    );
+    await tester.pumpWidget(MyTransportApp(state: state));
+    state.setTab(1);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Filter'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('All buses'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Amila Super Line').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Show 1 bus'));
+    await tester.pumpAndSettle();
+    expect(find.text('Amila Super Line  ✕'), findsOneWidget);
+    expect(find.text('09:45'), findsOneWidget);
+
+    await tester.tap(find.text('Amila Super Line  ✕'));
+    await tester.pumpAndSettle();
+    expect(state.search.isEmpty, isTrue);
+  });
 }

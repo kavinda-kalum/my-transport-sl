@@ -35,6 +35,12 @@ class Strings {
   String timeAt(BusStop stop) =>
       this('timeAt').replaceAll('{s}', _stops[stop]!.of(lang));
 
+  String showBuses(int n) => lang == AppLang.en && n == 1
+      ? 'Show 1 bus'
+      : this('showBuses').replaceAll('{n}', '$n');
+  String filterNote(BusStop stop) =>
+      this('filterNote').replaceAll('{s}', _stops[stop]!.of(lang));
+
   String get diganaNote =>
       this('diganaNote').replaceAll('{m}', '$teldeniyaToDiganaMinutes');
 
@@ -116,6 +122,21 @@ class Strings {
       'language': 'Language',
       'changeStop': 'Change stop',
       'back': 'Back',
+      'filter': 'Filter',
+      'filterTitle': 'Search timetable',
+      'filterNote': 'Times are when the bus reaches {s}.',
+      'filterFrom': 'From',
+      'filterTo': 'To',
+      'busName': 'Bus name',
+      'serviceType': 'Service type',
+      'timeAfter': 'Time (after)',
+      'anyFrom': 'Any origin',
+      'anyTo': 'Any destination',
+      'anyName': 'All buses',
+      'anyType': 'All services',
+      'clear': 'Clear',
+      'showBuses': 'Show {n} buses',
+      'close': 'Close',
     },
     AppLang.si: {
       'stopTitle': '{s} බස් නැවතුම',
@@ -167,6 +188,21 @@ class Strings {
       'language': 'භාෂාව',
       'changeStop': 'නැවතුම වෙනස් කරන්න',
       'back': 'ආපසු',
+      'filter': 'පෙරන්න',
+      'filterTitle': 'කාලසටහන සොයන්න',
+      'filterNote': 'බස් එක {s} වෙත ළඟා වන වේලාව පෙන්වයි.',
+      'filterFrom': 'සිට',
+      'filterTo': 'දක්වා',
+      'busName': 'බස් නම',
+      'serviceType': 'සේවා වර්ගය',
+      'timeAfter': 'වේලාව (පසු)',
+      'anyFrom': 'ඕනෑම තැනක්',
+      'anyTo': 'ඕනෑම තැනක්',
+      'anyName': 'සියලු බස්',
+      'anyType': 'සියලු සේවා',
+      'clear': 'මකන්න',
+      'showBuses': 'බස් {n}ක් පෙන්වන්න',
+      'close': 'වසන්න',
     },
     AppLang.ta: {
       'stopTitle': '{s} பேருந்து நிறுத்தம்',
@@ -218,6 +254,21 @@ class Strings {
       'language': 'மொழி',
       'changeStop': 'நிறுத்தத்தை மாற்று',
       'back': 'பின்செல்',
+      'filter': 'வடிகட்டு',
+      'filterTitle': 'அட்டவணையில் தேடு',
+      'filterNote': 'பேருந்து {s} வந்தடையும் நேரம் காட்டப்படுகிறது.',
+      'filterFrom': 'இருந்து',
+      'filterTo': 'வரை',
+      'busName': 'பேருந்து பெயர்',
+      'serviceType': 'சேவை வகை',
+      'timeAfter': 'நேரம் (பின்)',
+      'anyFrom': 'எந்த இடமும்',
+      'anyTo': 'எந்த இடமும்',
+      'anyName': 'எல்லா பேருந்துகள்',
+      'anyType': 'அனைத்தும்',
+      'clear': 'அழி',
+      'showBuses': '{n} பேருந்துகள்',
+      'close': 'மூடு',
     },
   };
 }

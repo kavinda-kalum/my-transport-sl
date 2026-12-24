@@ -12,32 +12,32 @@ void main() {
   StopCall call(BusStop stop, Direction direction, String id) =>
       callsAt(services, stop, direction).firstWhere((c) => c.service.id == id);
 
-  test('loads all 130 services', () {
-    expect(services, hasLength(130));
+  test('loads all 134 services', () {
+    expect(services, hasLength(134));
     expect(callsAt(services, BusStop.teldeniya, Direction.kandy),
-        hasLength(34));
+        hasLength(36));
     expect(
-        callsAt(services, BusStop.teldeniya, Direction.mahi), hasLength(96));
+        callsAt(services, BusStop.teldeniya, Direction.mahi), hasLength(98));
   });
 
-  test('lists 24 buses to Kandy from 08:00', () {
+  test('lists 26 buses to Kandy from 08:00', () {
     final calls = callsAt(services, BusStop.teldeniya, Direction.kandy);
-    expect(callsFrom(calls, 8 * 60), hasLength(24));
+    expect(callsFrom(calls, 8 * 60), hasLength(26));
     expect(busesByTown(calls, 8 * 60).first.next.map((c) => c.time),
-        ['08:10', '09:25', '09:50']);
+        ['08:05', '08:30', '08:45']);
   });
 
   test('groups buses by town, soonest first', () {
     final toKandy = busesByTown(
         callsAt(services, BusStop.teldeniya, Direction.kandy), 8 * 60);
-    expect(toKandy.map((t) => t.town.en), ['Colombo', 'Kandy', 'Trincomalee']);
+    expect(toKandy.map((t) => t.town.en), ['Kandy', 'Colombo', 'Trincomalee']);
     // The only Trincomalee bus leaves at 05:30, so the next is tomorrow.
     expect(toKandy.last.next, isEmpty);
     expect(toKandy.last.firstOfDay.time, '05:30');
 
     final toMahi = busesByTown(
         callsAt(services, BusStop.teldeniya, Direction.mahi), 8 * 60);
-    expect(toMahi, hasLength(14));
+    expect(toMahi, hasLength(15));
     // The Ampara / Kalmunai bus counts for both towns.
     final kalmunai = toMahi.firstWhere((t) => t.town.en == 'Kalmunai');
     expect(kalmunai.perDay, 2);
